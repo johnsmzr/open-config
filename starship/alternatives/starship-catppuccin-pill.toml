@@ -1,0 +1,95 @@
+# Catppuccin Pill —— 基于官方 catppuccin-powerline 改的「独立胶囊」版本
+# 每个模块自带两端圆角，模块缺席时不会留下空的箭头/接缝；配色 Catppuccin Mocha。
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+palette = 'mocha'
+
+format = """
+$os$username$directory$git_branch$git_status$nodejs$rust$python$golang$java$docker_context$cmd_duration
+$character"""
+right_format = '$time'
+
+[palettes.mocha]
+rosewater = '#f5e0dc'
+pink = '#f5c2e7'
+mauve = '#cba6f7'
+red = '#f38ba8'
+peach = '#fab387'
+yellow = '#f9e2af'
+green = '#a6e3a1'
+teal = '#94e2d5'
+sky = '#89dceb'
+blue = '#89b4fa'
+lavender = '#b4befe'
+text = '#cdd6f4'
+overlay0 = '#6c7086'
+surface0 = '#313244'
+base = '#1e1e2e'
+crust = '#11111b'
+
+[os]
+disabled = false
+format = '[](fg:mauve)[$symbol](bg:mauve fg:crust)'
+
+[os.symbols]
+Macos = ' '
+
+[username]
+show_always = true
+style_user = 'bg:mauve fg:crust'
+style_root = 'bg:red fg:crust'
+format = '[$user]($style)[](fg:mauve) '
+
+[directory]
+truncation_length = 3
+truncation_symbol = '…/'
+truncate_to_repo = false
+read_only = ' '
+format = '[](fg:peach)[  $path](bg:peach fg:crust)[$read_only](bg:peach fg:red)[](fg:peach) '
+
+[git_branch]
+symbol = ''
+format = '[](fg:green)[$symbol $branch](bg:green fg:crust)'
+
+[git_status]
+format = '[( $all_status$ahead_behind)](bg:green fg:crust)[](fg:green) '
+
+[nodejs]
+symbol = ' '
+format = '[](fg:teal)[$symbol($version)](bg:teal fg:crust)[](fg:teal) '
+
+[rust]
+symbol = ' '
+format = '[](fg:peach)[$symbol($version)](bg:peach fg:crust)[](fg:peach) '
+
+[python]
+symbol = ' '
+format = '[](fg:yellow)[$symbol($version)](bg:yellow fg:crust)[](fg:yellow) '
+
+[golang]
+symbol = ' '
+format = '[](fg:sky)[$symbol($version)](bg:sky fg:crust)[](fg:sky) '
+
+[java]
+symbol = ' '
+format = '[](fg:red)[$symbol($version)](bg:red fg:crust)[](fg:red) '
+
+[docker_context]
+symbol = ' '
+format = '[](fg:blue)[$symbol$context](bg:blue fg:crust)[](fg:blue) '
+
+[cmd_duration]
+min_time = 2000
+format = '[](fg:yellow)[ $duration](bg:yellow fg:crust)[](fg:yellow) '
+
+[time]
+disabled = false
+time_format = '%R'
+format = '[](fg:surface0)[ $time](bg:surface0 fg:lavender)[](fg:surface0)'
+
+[character]
+success_symbol = '[❯](bold fg:green)'
+error_symbol = '[❯](bold fg:red)'
+vimcmd_symbol = '[❮](bold fg:green)'
+vimcmd_visual_symbol = '[❮](bold fg:lavender)'

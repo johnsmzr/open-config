@@ -1,0 +1,74 @@
+# Brackets Mint
+# 颜色用 ANSI 亮色槽位，由 Frosted 的深浅两套配色决定：
+# bright-black 框线、bright-green 成功、bright-red 失败、bright-blue 目录、
+# bright-purple 分支、bright-yellow 改动、bright-cyan 用户与箭头。
+add_newline = true
+command_timeout = 2000
+
+format = '''
+${custom.frosted_project}${custom.frosted_branch}[\[](bright-black)$character[\]─](bright-black)([\[](bright-black)$username$hostname[\]─](bright-black))[\[](bright-black)$directory[\]](bright-black)([─\[](bright-black)$git_branch$git_status[\]](bright-black))
+[ └─](bright-black)[> ](bold bright-cyan)'''
+
+[character]
+format = "$symbol"
+success_symbol = '[●](bold bright-green)'
+error_symbol = '[●](bold bright-red)'
+
+# 只在 SSH、root 或切换用户时显示
+[username]
+style_user = 'bold bright-cyan'
+style_root = 'bold bright-red'
+format = '[$user]($style)'
+
+[hostname]
+ssh_only = true
+style = 'bold bright-cyan'
+format = '[@$hostname]($style)'
+
+[directory]
+style = 'bright-blue'
+format = '[$path]($style)'
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+format = '[ $branch](bold bright-purple)'
+
+[git_status]
+format = '( [$all_status$ahead_behind](bold bright-yellow))'
+conflicted = '=${count}'
+staged = '+${count}'
+modified = '!${count}'
+renamed = '»${count}'
+deleted = '✘${count}'
+untracked = '?${count}'
+stashed = ''
+ahead = '⇡${count}'
+behind = '⇣${count}'
+diverged = '⇡${ahead_count}⇣${behind_count}'
+
+[custom.frosted_project]
+when = true
+shell = ['/bin/zsh', '-df']
+command = '''
+[[ $TERM_PROGRAM == iTerm.app && $ITERM_PROFILE == (Frosted|'Frosted EN') ]] || exit 0
+if root=$(command git rev-parse --show-toplevel 2>/dev/null); then
+  project=${root:t}
+elif [[ $PWD == $HOME ]]; then
+  project='~'
+else
+  project=${PWD:t}
+fi
+print -rn -- "${project:-/}" | /usr/bin/base64
+'''
+format = "(\u001b\\]1337;SetUserVar=frostedHost\u0007\u001b\\]1337;SetUserVar=frostedBranch\u0007\u001b\\]1337;SetUserVar=frostedProject=$output\u0007)"
+
+[custom.frosted_branch]
+when = true
+shell = ['/bin/zsh', '-df']
+command = '''
+[[ $TERM_PROGRAM == iTerm.app && $ITERM_PROFILE == (Frosted|'Frosted EN') ]] || exit 0
+branch=$(command git symbolic-ref -q --short HEAD 2>/dev/null || command git rev-parse --short HEAD 2>/dev/null) || exit 0
+print -rn -- "  ⎇ $branch" | /usr/bin/base64
+'''
+format = "(\u001b\\]1337;SetUserVar=frostedBranch=$output\u0007)"

@@ -1,0 +1,41 @@
+{
+  "AppleAntiAliasingThreshold": 1,
+  "ApplePressAndHoldEnabled": false,
+  "AppleScrollAnimationEnabled": 0,
+  "AppleSmoothFixedFontsSizeThreshold": 1,
+  "AppleWindowTabbingMode": "manual",
+  "CopySelection": true,
+  "Default Bookmark Guid": "FAED4F5D-D5C2-466F-8570-DC2AB0B5A28F",
+  "HapticFeedbackForEsc": false,
+  "HideScrollbar": false,
+  "NoSyncIgnoreSystemWindowRestoration": true,
+  "NoSyncWindowRestoresWorkspaceAtLaunch": false,
+  "Normal Font": "JetBrainsMonoNF-Regular 15",
+  "PointerActions": {
+    "Button,1,1,,": {
+      "Action": "kContextMenuPointerAction"
+    },
+    "Button,2,1,,": {
+      "Action": "kPasteFromClipboardPointerAction"
+    },
+    "Gesture,ThreeFingerSwipeDown,,": {
+      "Action": "kPrevWindowPointerAction"
+    },
+    "Gesture,ThreeFingerSwipeLeft,,": {
+      "Action": "kPrevTabPointerAction"
+    },
+    "Gesture,ThreeFingerSwipeRight,,": {
+      "Action": "kNextTabPointerAction"
+    },
+    "Gesture,ThreeFingerSwipeUp,,": {
+      "Action": "kNextWindowPointerAction"
+    }
+  },
+  "SoundForEsc": false,
+  "StatusBarPosition": 0,
+  "TabStyleWithAutomaticOption": 5,
+  "TabViewType": 0,
+  "TerminalMargin": 12,
+  "TerminalVMargin": 12,
+  "VisualIndicatorForEsc": false
+}

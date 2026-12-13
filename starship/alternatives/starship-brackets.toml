@@ -1,0 +1,24 @@
+add_newline = true
+
+format = '''
+[\[](#E5E7EB)$character[\]─\[](#E5E7EB)$username[\]─\[](#E5E7EB)$directory[\]](#E5E7EB)$git_branch
+[ └─> ](#E5E7EB)'''
+
+[character]
+success_symbol = '[*](bold #87D746)'
+error_symbol = '[*](bold #FF5F56)'
+
+[username]
+show_always = true
+style_user = 'bold #87D746'
+style_root = 'bold #FF5F56'
+format = '[$user]($style)'
+
+[directory]
+style = '#7AA2D8'
+format = '[$path]($style)'
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+format = '[─\[](#E5E7EB)[$branch](bold #C678DD)[\]](#E5E7EB)'
